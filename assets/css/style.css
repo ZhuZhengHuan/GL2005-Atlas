@@ -55,6 +55,7 @@
   --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35), 0 22px 50px rgba(0, 0, 0, 0.45);
 }
 
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 54px); -webkit-text-size-adjust: 100%; }
 body {
