@@ -1,0 +1,12 @@
+{
+  "name": "GL2005 · Earth Science Atlas",
+  "short_name": "GL2005 Atlas",
+  "description": "17 讲叙事式英文精讲、互动图解、术语闪卡与 60 分钟全英文模拟考",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2eee5",
+  "theme_color": "#f2eee5",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
