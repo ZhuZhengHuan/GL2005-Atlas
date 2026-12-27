@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GL2005 地球科学导论 · 期末复习图谱 | Earth Science Atlas</title>
+  <meta name="description" content="GL2005 Introduction to Earth Science · 17 讲叙事式英文精讲、互动图解、295 张术语闪卡、136 道全英文选择题与 60 分钟全真模拟考。为闭卷全英文期末设计：读故事 → 看机制 → 过考点。" />
+  <meta name="theme-color" content="#f3efe6" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1c1e'/%3E%3Cpath d='M10 42c8-10 14 4 22-6s14 2 22-8' fill='none' stroke='%23e8755a' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M10 52c8-8 14 3 22-5s14 2 22-6' fill='none' stroke='%23f3efe6' stroke-width='4' stroke-linecap='round' opacity='.75'/%3E%3Ccircle cx='44' cy='19' r='5' fill='%234fb8ae'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="reading-bar" id="readingBar" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="课程导航">
+      <div class="brand" id="brandBtn" role="link" tabindex="0" aria-label="回到总览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor"/>
+            <path d="M7 25c4.5-6 8 2.2 12.5-3.4S27 23 33 18.5" stroke="#e8755a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M7 31c4.5-5 8 2 12.5-3S27 28.6 33 25" stroke="#f3efe6" stroke-width="2.2" stroke-linecap="round" opacity=".78"/>
+            <circle cx="27.5" cy="12" r="3" fill="#4fb8ae"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-code">GL2005 · UCC</span>
+          <span class="brand-name">Earth Science <em>Atlas</em></span>
+        </span>
+      </div>
+
+      <nav class="side-primary" aria-label="主导航">
+        <a class="side-link" href="#/" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20H4z"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span>总览</span>
+        </a>
+        <a class="side-link" href="#/mock" data-nav="mock">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>
+          <span>全真模考</span>
+        </a>
+        <a class="side-link" href="#/atlas" data-nav="atlas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H5z"/><path d="M5 4.5V17"/></svg>
+          <span>术语图谱</span>
+          <span class="side-count" id="atlasCount"></span>
+        </a>
+        <a class="side-link" href="#/mistakes" data-nav="mistakes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="m9.5 13 2 2 3.5-4"/></svg>
+          <span>错题本</span>
+          <span class="side-count" id="mistakeCount">0</span>
+        </a>
+      </nav>
+
+      <div class="side-scroll" id="sideChapters"></div>
+
+      <div class="side-foot">
+        <div class="side-progress">
+          <div class="side-progress-top">
+            <span>总体掌握度</span>
+            <strong id="sideMastery">0%</strong>
+          </div>
+          <div class="meter"><span id="sideMasteryBar" style="width:0%"></span></div>
+        </div>
+        <div class="side-foot-row">
+          <button class="ghost-btn" id="sideResetBtn" type="button" title="清除全部学习进度（保留主题与语言设置）">重置进度</button>
+          <button class="ghost-btn" id="sideCloseBtn" type="button" aria-label="关闭目录">✕</button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ Workspace ============ -->
+    <div class="workspace">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+          <nav class="crumb" id="crumb" aria-label="面包屑"></nav>
+        </div>
+        <div class="topbar-right">
+          <button class="search-trigger" id="searchTrigger" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <span class="search-label">搜讲次、术语、题目…</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="pill-toggle" id="zhToggle" type="button" title="切换中文辅助（Exam 模式只留英文）">
+            <span class="pt-on">中</span><span class="pt-sep">/</span><span class="pt-en">EN</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+            <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.5 4.5l1.6 1.6M17.9 17.9l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/></svg>
+            <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+
+    <!-- ============ Mobile bottom nav ============ -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+      <a href="#/" data-mnav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20H4z"/></svg><span>总览</span></a>
+      <button type="button" id="mnavMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>讲次</span></button>
+      <a href="#/mock" data-mnav="mock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg><span>模考</span></a>
+      <a href="#/atlas" data-mnav="atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H5z"/><path d="M5 4.5V17"/></svg><span>术语</span></a>
+    </nav>
+  </div>
+
+  <!-- ============ Command palette ============ -->
+  <div class="palette-overlay" id="paletteOverlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="搜索与命令">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="paletteInput" type="text" placeholder="搜索讲次、术语、考点，或输入命令…" autocomplete="off" spellcheck="false" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults"></div>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>⌘K</kbd> 随时唤起</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Term popover -->
+  <div class="term-pop" id="termPop" role="dialog" hidden></div>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/chapters.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
